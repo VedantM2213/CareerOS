@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+/* Dark mode is switched on by adding class="dark" to <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Colour tokens ─────────────────────────────────────────────
+   Light: cool paper + ink.  Dark: deep ink-navy + soft paper text.
+   "mark" is the highlighter yellow used for detected skills.        */
+:root {
+  --paper: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #eaeef5;
+  --ink: #161a2e;
+  --ink-2: #4a5070;
+  --ink-3: #7a809c;
+  --line: #d9dfeb;
+  --brand: #3346e0;
+  --brand-ink: #ffffff;
+  --brand-soft: #e3e7ff;
+  --mark: #ffd84d;
+  --mark-ink: #2a2200;
+  --have: #0b8a6c;
+  --have-soft: #d9f3ea;
+  --gap: #d6453d;
+  --gap-soft: #fbe3e1;
+  --shadow: 0 1px 2px rgb(22 26 46 / 0.06), 0 8px 24px -12px rgb(22 26 46 / 0.18);
+}
+
+.dark {
+  --paper: #0f1322;
+  --surface: #171c2f;
+  --surface-2: #20263d;
+  --ink: #e6e9f5;
+  --ink-2: #aab0cc;
+  --ink-3: #7c84a3;
+  --line: #2b3250;
+  --brand: #8c9bff;
+  --brand-ink: #0f1322;
+  --brand-soft: #262e57;
+  --mark: #ffd84d;
+  --mark-ink: #2a2200;
+  --have: #4fd1ac;
+  --have-soft: #15382f;
+  --gap: #ff7b72;
+  --gap-soft: #3d1f22;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
+  --color-have: var(--have);
+  --color-have-soft: var(--have-soft);
+  --color-gap: var(--gap);
+  --color-gap-soft: var(--gap-soft);
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Highlighter stroke behind a skill, like a marker on paper */
+.marker {
+  background-image: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--mark-ink);
+  border-radius: 3px;
+  padding: 0 0.12em;
+}
+
+/* Hero demo: highlights sweep in one after another (one orchestrated moment) */
+.sweep {
+  background-image: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  border-radius: 3px;
+  padding: 0 0.12em;
+  animation: sweep 0.5s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.28s + 0.6s);
+}
+@keyframes sweep {
+  to { background-size: 100% 100%; color: var(--mark-ink); }
+}
+.rise {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: rise 0.5s ease-out forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep { animation: none; background-size: 100% 100%; color: var(--mark-ink); }
+  .rise { animation: none; opacity: 1; transform: none; }
+}
