@@ -51,6 +51,7 @@ export default function CoverLetterPage() {
     setSteps(prev => ({ ...prev, [name]: status }));
 
   async function handleGenerate() {
+    if (!resume) return;
     if (!currentJob) { toast.error('Select a job first'); return; }
     setLoading(true);
     setLetter('');
@@ -146,7 +147,7 @@ export default function CoverLetterPage() {
                   onClick={() => setTone(value)}
                   className={clsx('p-3 rounded-xl text-left transition-all', tone === value ? 'ring-1' : '')}
                   style={tone === value
-                    ? { background: 'rgba(200,241,53,0.08)', border: '1px solid rgba(200,241,53,0.3)', ringColor: 'var(--acid)' }
+                    ? { background: 'rgba(200,241,53,0.08)', border: '1px solid rgba(200,241,53,0.3)' }
                     : { background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)' }}
                 >
                   <p className="text-sm font-semibold" style={tone === value ? { color: 'var(--acid)' } : {}}>{label}</p>

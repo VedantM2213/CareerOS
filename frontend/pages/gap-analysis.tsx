@@ -47,6 +47,7 @@ export default function GapAnalysisPage() {
     setSteps(prev => ({ ...prev, [name]: status }));
 
   async function runAnalysis() {
+    if (!resume) return;
     if (!role.trim()) { toast.error('Enter a target role first'); return; }
     setLoading(true);
     setSteps({ 'Gap Analysis Agent': 'pending', 'Skill Ranking': 'pending', 'Report Generation': 'pending' });
