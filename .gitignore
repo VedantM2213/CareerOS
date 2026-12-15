@@ -20,3 +20,6 @@ out/
 *.log
 Thumbs.db
 .DS_Store
+
+# TypeScript build cache
+*.tsbuildinfo

@@ -1,151 +1,79 @@
-# 🚀 Career Intelligence System — Agentic AI
+# CareerOS
 
-A full-stack hackathon prototype with **4 autonomous AI agents**: resume parsing, skill gap detection, job matching, and cover letter generation.
+**Know what your resume is ready for.** Upload a PDF resume and CareerOS:
 
-> ✅ Works on **Windows + Python 3.13** · No database required · Demo mode (no API key needed)
+1. **Builds a skill profile:** finds every skill, project, internship and degree, grouped into areas (frontend, backend, AI/ML…).
+2. **Finds your skill gaps:** checks you against a target role (SDE, Full Stack, AI Engineer… or any role you type) and writes a learning plan.
+3. **Ranks jobs for you:** scores listings by shared skills and by TF-IDF text similarity.
+4. **Drafts cover letters:** built only from facts on your resume.
 
----
+Live demo: https://career-os-five-lilac.vercel.app
 
-## ⚡ Quickstart on Windows (VS Code)
+## How it works
 
-### Option A — One-click setup (Recommended)
+| Part | What it does |
+|---|---|
+| Resume reading | `pdfplumber` pulls the text. A 100+ skill dictionary finds skills with no AI needed. An LLM (Groq) adds structure: experience, projects, education. AI-suggested skills are kept only if they actually appear in the resume. |
+| Match score | Rule-based and explainable: each role requirement is *core* (3 points), *important* (2) or *bonus* (1). Score = points you have ÷ total points. |
+| Job ranking | 75% skill overlap (required skills count double) + 25% **TF-IDF cosine similarity** between your resume and the job description (scikit-learn). |
+| Cover letters | LLM prompt that may only use facts from your profile. |
+| Without an API key | Everything still works using rules and templates, and the app says it's in basic mode. |
+| Storage | None on the server. Results are saved in the browser (localStorage), so free-tier server restarts lose nothing. |
 
-1. Extract the zip and open the folder in VS Code
-2. Open a terminal (`Ctrl + \``) and run:
+**Stack:** FastAPI (Python 3.13) on Render, Next.js 16 + Tailwind CSS 4 on Vercel, Groq (`openai/gpt-oss-120b`) via the OpenAI SDK.
 
-```bat
-setup.bat
+```
+CareerOS/
+├── requirements.txt        Python libraries for the backend
+├── .python-version         tells Render to use Python 3.13
+├── backend/
+│   ├── .env.example        copy to .env and add your Groq key
+│   └── app/
+│       ├── main.py         API routes
+│       ├── config.py       settings from environment variables
+│       ├── llm.py          talks to Groq/OpenAI
+│       ├── agents/         profile, gap, job and letter logic
+│       └── data/           skill dictionary, roles, sample jobs
+└── frontend/
+    ├── app/page.tsx        landing page
+    ├── app/app/            the app: upload, profile, gaps, jobs, letter
+    ├── components/         shared UI pieces
+    └── lib/                API calls, saved state, types
 ```
 
-This creates a virtual environment, installs all packages, and installs frontend deps automatically.
+## Run it on your laptop (Windows)
 
-3. **Start Backend** — open a new terminal and run:
-```bat
-start_backend.bat
-```
+You need Python 3.13 and Node.js 20+.
 
-4. **Start Frontend** — open another terminal and run:
-```bat
-start_frontend.bat
-```
-
-5. Open **http://localhost:3000** in your browser 🎉
-
----
-
-### Option B — Manual setup
-
-**Backend (Terminal 1)**
-```bat
+**Backend** (terminal 1):
+```powershell
 cd backend
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 pip install -r ..\requirements.txt
+copy .env.example .env        # then put your Groq key in .env
 uvicorn app.main:app --reload --port 8000
 ```
+Check http://localhost:8000/health. It should say `"ai": true` once your key is set.
 
-**Frontend (Terminal 2)**
-```bat
+**Frontend** (terminal 2):
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
+Open http://localhost:3000.
 
----
+## Deploy
 
-## 🔑 Adding an API Key (for real AI responses)
+**Render (backend):** Web Service, root directory empty.
+- Build: `pip install -r requirements.txt`
+- Start: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Environment: `LLM_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL`
 
-The app runs in **demo mode** by default with realistic mock responses — no key needed.
+**Vercel (frontend):** root directory `frontend`, environment variable `NEXT_PUBLIC_API_URL` = your Render URL (no trailing `/`). Redeploy after changing it.
 
-To enable real AI, edit `backend\.env`:
+## Notes
 
-```env
-LLM_PROVIDER=anthropic
-ANTHROPIC_API_KEY=sk-ant-your-key-here
-```
-
-Get a free key at: https://console.anthropic.com
-
----
-
-## 🏗️ Project Structure
-
-```
-career-agent/
-├── setup.bat               ← Run this first on Windows
-├── start_backend.bat       ← Start API server
-├── start_frontend.bat      ← Start UI
-├── requirements.txt        ← Python 3.13-compatible deps
-│
-├── backend/
-│   ├── .env                ← API keys go here
-│   └── app/
-│       ├── agents/
-│       │   ├── profile_agent.py        ← Resume → JSON profile
-│       │   ├── gap_analysis_agent.py   ← Skills vs target role
-│       │   ├── job_matching_agent.py   ← Semantic job ranking
-│       │   ├── application_agent.py    ← Cover letter writer
-│       │   └── orchestrator.py         ← Multi-agent pipeline
-│       ├── routes/         ← API endpoints
-│       ├── services/       ← LLM, PDF, job data
-│       ├── models/         ← Schemas
-│       └── main.py
-│
-└── frontend/
-    ├── pages/
-    │   ├── index.tsx        ← Resume Upload
-    │   ├── profile.tsx      ← Skill Dashboard
-    │   ├── gap-analysis.tsx ← Gap Detection
-    │   ├── jobs.tsx         ← Job Recommendations
-    │   └── cover-letter.tsx ← Cover Letter Generator
-    └── components/
-```
-
----
-
-## 📡 API Endpoints
-
-| Method | URL | Description |
-|--------|-----|-------------|
-| POST | `/api/upload-resume` | Upload PDF → extract skills |
-| POST | `/api/skill-gap` | Detect gaps for a target role |
-| GET  | `/api/job-recommendations?resume_id=...` | Ranked job matches |
-| POST | `/api/generate-cover-letter` | Generate cover letter |
-| GET  | `/docs` | Interactive Swagger UI |
-
----
-
-## 🤖 The 4 AI Agents
-
-| Agent | Does |
-|-------|------|
-| **ProfileAgent** | Parses PDF text → extracts skills, experience, tools, education |
-| **GapAnalysisAgent** | Compares your skills vs a target role, ranks gaps by importance |
-| **JobMatchingAgent** | Scores 6 job postings by skill overlap, returns ranked list |
-| **ApplicationAgent** | Writes a tailored professional cover letter in your chosen tone |
-
----
-
-## 🐳 Docker (Optional — needs Docker Desktop)
-
-```bat
-docker compose up --build
-```
-
-Services: Frontend → :3000 · Backend → :8000 · PostgreSQL → :5432
-
----
-
-## ❓ Troubleshooting
-
-**`numpy` build error** → Already fixed in this version (uses numpy 2.1.2 which supports Python 3.13)
-
-**`uvicorn` not found** → Make sure you activated the venv: `.venv\Scripts\activate`
-
-**Frontend blank page** → Make sure backend is running on port 8000 first
-
-**Port already in use** → Kill the process or change port:
-```bat
-uvicorn app.main:app --reload --port 8001
-```
-Then update `frontend\.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:8001`
+- Job listings are samples with fictional companies, kept in `backend/app/data/jobs.py`. Swap in a real job API later without changing the matcher.
+- The free Render server sleeps when idle; the first request after that can take up to a minute.
