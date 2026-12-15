@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://career_user:career_pass@localhost:5432/career_agent"
     anthropic_api_key: str = ""
     openai_api_key: str = ""
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
     llm_provider: str = "anthropic"
     embedding_model: str = "text-embedding-3-small"
 

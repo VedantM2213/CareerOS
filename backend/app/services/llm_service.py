@@ -4,8 +4,11 @@ Set LLM_PROVIDER=anthropic or openai in your .env file.
 Falls back to realistic mock data when no API key is set (demo mode).
 """
 import json
+import logging
 import re
 from typing import Any, Dict, List
+
+logger = logging.getLogger(__name__)
 
 # Lazy import settings to avoid circular import issues
 def _settings():
@@ -17,17 +20,41 @@ def _clean_json(text: str) -> str:
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*", "", text)
     text = re.sub(r"\s*```$", "", text)
+    # Some models add a sentence before/after the JSON: keep only the {...} part
+    start, end = text.find("{"), text.rfind("}")
+    if start != -1 and end > start:
+        text = text[start:end + 1]
     return text.strip()
 
 
 async def call_llm(system_prompt: str, user_prompt: str, temperature: float = 0.2) -> str:
     s = _settings()
-    if s.llm_provider == "anthropic" and s.anthropic_api_key:
+    provider = s.llm_provider.lower()
+    if provider == "groq" and s.groq_api_key:
+        return await _call_groq(system_prompt, user_prompt, temperature)
+    elif provider == "anthropic" and s.anthropic_api_key:
         return await _call_anthropic(system_prompt, user_prompt, temperature)
-    elif s.openai_api_key:
+    elif provider == "openai" and s.openai_api_key:
         return await _call_openai(system_prompt, user_prompt, temperature)
     else:
+        logger.warning("DEMO MODE: no API key found for LLM_PROVIDER=%s. Returning fake sample data.", provider)
         return await _mock_llm(system_prompt, user_prompt)
+
+
+async def _call_groq(system: str, user: str, temperature: float) -> str:
+    # Groq's API is OpenAI-compatible, so we reuse the OpenAI SDK with Groq's address
+    from openai import AsyncOpenAI
+    s = _settings()
+    client = AsyncOpenAI(api_key=s.groq_api_key, base_url="https://api.groq.com/openai/v1")
+    response = await client.chat.completions.create(
+        model=s.groq_model,
+        temperature=temperature,
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+    )
+    return response.choices[0].message.content
 
 
 async def _call_anthropic(system: str, user: str, temperature: float) -> str:
