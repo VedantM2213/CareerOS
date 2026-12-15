@@ -223,7 +223,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-brand p-8 text-brand-ink sm:flex-row sm:items-center sm:p-10">
           <h2 className="max-w-lg text-[1.8rem] font-bold">Find out where you stand before your next interview.</h2>
-          <Link href="/app" className="rounded-full bg-mark px-6 py-3 font-semibold text-mark-ink hover:brightness-105">
+          <Link href="/app" className="rounded-full bg-paper px-6 py-3 font-semibold text-ink hover:brightness-105">
             Upload your resume
           </Link>
         </div>

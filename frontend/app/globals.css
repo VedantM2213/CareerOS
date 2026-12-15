@@ -9,43 +9,53 @@
    Light: cool paper + ink.  Dark: deep ink-navy + soft paper text.
    "mark" is the highlighter yellow used for detected skills.        */
 :root {
-  --paper: #f4f6fa;
+  /* Light: soft sage paper, deep olive ink, forest-green brand, lime highlighter */
+  --paper: #f5f6f0;
   --surface: #ffffff;
-  --surface-2: #eaeef5;
-  --ink: #161a2e;
-  --ink-2: #4a5070;
-  --ink-3: #7a809c;
-  --line: #d9dfeb;
-  --brand: #3346e0;
+  --surface-2: #eceee3;
+  --ink: #171a12;
+  --ink-2: #4a4f3f;
+  --ink-3: #767b6a;
+  --line: #dcdfd0;
+  --brand: #3f6212;
   --brand-ink: #ffffff;
-  --brand-soft: #e3e7ff;
-  --mark: #ffd84d;
-  --mark-ink: #2a2200;
-  --have: #0b8a6c;
-  --have-soft: #d9f3ea;
-  --gap: #d6453d;
-  --gap-soft: #fbe3e1;
-  --shadow: 0 1px 2px rgb(22 26 46 / 0.06), 0 8px 24px -12px rgb(22 26 46 / 0.18);
+  --brand-soft: #ebf5d3;
+  --mark: #d4f56a;
+  --mark-ink: #171a12;
+  --have: #0f766e;
+  --have-soft: #d6f1eb;
+  --gap: #c2410c;
+  --gap-soft: #fde6da;
+  --logo-bg: #171a12;
+  --logo-line: #f5f6f0;
+  --logo-bar: #d4f56a;
+  --logo-bar-line: #171a12;
+  --shadow: 0 1px 2px rgb(23 26 18 / 0.05), 0 10px 28px -14px rgb(23 26 18 / 0.2);
 }
 
 .dark {
-  --paper: #0f1322;
-  --surface: #171c2f;
-  --surface-2: #20263d;
-  --ink: #e6e9f5;
-  --ink-2: #aab0cc;
-  --ink-3: #7c84a3;
-  --line: #2b3250;
-  --brand: #8c9bff;
-  --brand-ink: #0f1322;
-  --brand-soft: #262e57;
-  --mark: #ffd84d;
-  --mark-ink: #2a2200;
-  --have: #4fd1ac;
-  --have-soft: #15382f;
-  --gap: #ff7b72;
-  --gap-soft: #3d1f22;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  /* Dark: the original CareerOS palette (near-black, acid lime, electric teal, ember) */
+  --paper: #0d0d0d;
+  --surface: #141414;
+  --surface-2: #1e1e1e;
+  --ink: #f0f0f0;
+  --ink-2: #a8a8a8;
+  --ink-3: #727272;
+  --line: #262626;
+  --brand: #c8f135;
+  --brand-ink: #0d0d0d;
+  --brand-soft: #1f2610;
+  --mark: #c8f135;
+  --mark-ink: #0d0d0d;
+  --have: #4af4c8;
+  --have-soft: #0f2a24;
+  --gap: #ff7a5c;
+  --gap-soft: #2e1611;
+  --logo-bg: #c8f135;
+  --logo-line: #0d0d0d;
+  --logo-bar: #0d0d0d;
+  --logo-bar-line: #c8f135;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
 }
 
 @theme inline {
