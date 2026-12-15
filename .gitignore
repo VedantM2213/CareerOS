@@ -1,0 +1,22 @@
+# Python virtual environments (huge, and rebuilt from requirements.txt)
+.venv/
+.venv-1/
+venv/
+__pycache__/
+*.pyc
+
+# Node / Next.js (huge, and rebuilt by npm install / npm run build)
+node_modules/
+.next/
+out/
+
+# Secrets: never upload these
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs and OS junk
+*.log
+Thumbs.db
+.DS_Store
